@@ -33,7 +33,7 @@ export function Navbar() {
   const logoutMutation = useLogout();
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/10 bg-navy">
+    <nav className="no-print sticky top-0 z-50 border-b border-white/10 bg-navy">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
         {/* Logo */}
         <Link href="/" className="flex items-center">

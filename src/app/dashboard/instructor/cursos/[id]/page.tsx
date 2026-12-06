@@ -7,6 +7,7 @@ import {
   ChevronRight, Eye, Globe, Loader2, Plus, Save, Trash2, X,
   ChevronDown, ChevronUp, GripVertical, BookOpen, Play, Lock, Pencil, Check,
   Upload, FileDown,
+  ClipboardCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,6 +19,7 @@ import {
   type CreateLessonData,
 } from '@/lib/api/courses';
 import { toast } from 'sonner';
+import { ExamEditor } from '@/components/instructor/ExamEditor';
 import type { Course, Section, Lesson } from '@/lib/types';
 
 // ─── Tiny helpers ─────────────────────────────────────────────────────────────
@@ -436,7 +438,7 @@ function StringListInput({ label, values, onChange, placeholder }: {
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 
-type Tab = 'info' | 'content';
+type Tab = 'info' | 'content' | 'exam';
 
 export default function CourseEditorPage() {
   const { id } = useParams<{ id: string }>();
@@ -621,7 +623,7 @@ export default function CourseEditorPage() {
 
         {/* Tabs */}
         <div className="mb-6 flex border-b border-border">
-          {([['content', 'Contenido', BookOpen], ['info', 'Información', Pencil]] as const).map(([t, label, Icon]) => (
+          {([['content', 'Contenido', BookOpen], ['info', 'Información', Pencil], ['exam', 'Examen', ClipboardCheck]] as const).map(([t, label, Icon]) => (
             <button
               key={t}
               onClick={() => setTab(t as Tab)}
@@ -636,6 +638,8 @@ export default function CourseEditorPage() {
             </button>
           ))}
         </div>
+
+        {tab === 'exam' && <ExamEditor courseId={course.id} />}
 
         {/* ── Content tab ────────────────────────────────────────────── */}
         {tab === 'content' && (

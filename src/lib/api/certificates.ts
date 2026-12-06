@@ -61,3 +61,60 @@ export function issueCertificate(courseId: string, studentId: string): Promise<C
     method: 'POST',
   });
 }
+
+// ─── Examen de certificación ────────────────────────────────────────────────
+
+export interface ExamQuestion {
+  text: string;
+  options: string[];
+  /** Solo viene para el dueño del curso. */
+  answer?: number;
+}
+
+export interface Exam {
+  passingScore: number;
+  maxAttempts: number;
+  questions: ExamQuestion[];
+}
+
+export interface ExamView {
+  exam: Exam | null;
+  /** Estado del alumno (no viene para el instructor). */
+  attempts?: number;
+  score?: number | null;
+  passedAt?: string | null;
+}
+
+export interface ExamResult {
+  correct: number;
+  total: number;
+  score: number;
+  passed: boolean;
+  attemptsLeft: number;
+  certificate: Certificate | null;
+}
+
+export function getExam(courseId: string): Promise<ExamView> {
+  return apiFetch<ExamView>(`/certificates/exam/${courseId}`);
+}
+
+export function saveExam(
+  courseId: string,
+  data: { text: string; answerKey: string; passingScore: number; maxAttempts: number },
+): Promise<Exam> {
+  return apiFetch<Exam>(`/certificates/exam/${courseId}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+}
+
+export function deleteExam(courseId: string): Promise<void> {
+  return apiFetch<void>(`/certificates/exam/${courseId}`, { method: 'DELETE' });
+}
+
+export function submitExam(courseId: string, answers: number[]): Promise<ExamResult> {
+  return apiFetch<ExamResult>(`/certificates/exam/${courseId}/submit`, {
+    method: 'POST',
+    body: JSON.stringify({ answers }),
+  });
+}

@@ -66,8 +66,8 @@ export default function CertificadosPage() {
   // Vista de impresión: solo la hoja queda visible (ver @media print).
   if (open) {
     return (
-      <div className="min-h-screen bg-muted py-8">
-        <div className="no-print mx-auto mb-6 flex max-w-3xl items-center justify-between px-4">
+      <div className="min-h-screen bg-muted py-8 print:bg-white print:p-0">
+        <div className="no-print mx-auto mb-6 flex max-w-5xl items-center justify-between px-4">
           <Button variant="ghost" onClick={() => setOpen(null)} className="gap-1.5">
             <X className="h-4 w-4" />
             Cerrar
@@ -80,7 +80,7 @@ export default function CertificadosPage() {
             Imprimir o guardar como PDF
           </Button>
         </div>
-        <div className="px-4">
+        <div className="px-4 print:p-0">
           <CertificateSheet
             code={open.code}
             studentName={open.studentName}

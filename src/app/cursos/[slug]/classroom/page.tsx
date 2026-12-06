@@ -14,6 +14,7 @@ import {
   ThumbsUp,
   CornerDownRight,
   FileDown,
+  Award,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Progress } from '@/components/ui/progress';
@@ -396,6 +397,15 @@ export default function ClassroomPage() {
               <span className="text-xs text-muted-foreground">
                 {completedIds.length}/{totalLessons}
               </span>
+              {progressPct >= 100 && (
+                <Link
+                  href={`/cursos/${slug}/examen`}
+                  className="ml-2 inline-flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                >
+                  <Award className="h-3.5 w-3.5" />
+                  Examen de certificación
+                </Link>
+              )}
             </div>
           )}
         </div>
@@ -407,7 +417,10 @@ export default function ClassroomPage() {
         <div className="flex flex-1 flex-col overflow-y-auto">
           {/* Video */}
           <div className="bg-black">
-            <div className="mx-auto w-full max-w-screen-xl">
+            {/* ponytail: YouTube no deja forzar la calidad por URL (vq= y setPlaybackQuality se ignoran);
+                elige según el tamaño del reproductor. Sin tope de 1280px → 1080p/1440p/4K en pantallas grandes.
+                El tope por alto (100vh - 10rem) evita que tape todo en monitores ultrawide. */}
+            <div className="mx-auto w-full max-w-[calc((100vh-10rem)*16/9)]">
               <div className="aspect-video">
                 {!canAccess ? (
                   <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center text-muted-foreground">
